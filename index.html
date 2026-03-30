@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIGNAL — Personal Branding for Leaders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Barlow+Condensed:wght@300;400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ─── RESET & TOKENS ─────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0e0d0b;
+    --paper:   #f0ebe1;
+    --cream:   #e8e0d0;
+    --amber:   #d4862a;
+    --amber-l: #f0a84a;
+    --warm:    #7a6a52;
+    --muted:   #3a3530;
+    --serif:   'Playfair Display', Georgia, serif;
+    --cond:    'Barlow Condensed', sans-serif;
+    --body:    'Lora', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── UTILITIES ──────────────────────────────────────────── */
+  .amber  { color: var(--amber); }
+  .paper  { color: var(--paper); }
+  .muted  { color: var(--warm); }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ─── NAV ─────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 40px;
+    mix-blend-mode: normal;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.96) 0%, rgba(14,13,11,0) 100%);
+  }
+
+  .nav-logo {
+    font-family: var(--cond);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .nav-logo span {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: var(--amber);
+    border-radius: 50%;
+    margin-left: 4px;
+    vertical-align: middle;
+    margin-bottom: 3px;
+  }
+
+  .nav-cta {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border: 1px solid rgba(212,134,42,0.5);
+    padding: 10px 24px;
+    color: var(--amber);
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .nav-cta:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+
+  @media (max-width: 600px) {
+    nav { padding: 18px 24px; }
+    .nav-cta { display: none; }
+  }
+
+  /* ─── HERO ─────────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    align-items: end;
+    padding: 0 40px 80px;
+    padding-top: 120px;
+    position: relative;
+    overflow: hidden;
+    gap: 0 40px;
+  }
+
+  /* vertical rule accent */
+  #hero::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 120px; bottom: 80px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--amber) 20%, var(--amber) 80%, transparent);
+    opacity: 0.25;
+  }
+
+  /* large background numeral */
+  #hero::after {
+    content: 'I';
+    position: absolute;
+    right: -20px; top: 60px;
+    font-family: var(--serif);
+    font-size: clamp(500px, 60vw, 900px);
+    font-weight: 900;
+    color: rgba(212,134,42,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-left {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    padding-top: 60px;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 36px; height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(44px, 6vw, 86px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 32px;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--amber);
+  }
+
+  .hero-sub {
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--warm);
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--amber);
+    color: var(--ink);
+    padding: 16px 36px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; right: -5px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--amber);
+    pointer-events: none;
+    transition: transform 0.2s;
+  }
+  .btn-primary:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--amber-l); }
+  .btn-primary:hover::after { transform: translate(3px, 3px); }
+
+  .hero-right {
+    grid-column: 2;
+    align-self: end;
+    padding-bottom: 8px;
+    padding-left: 48px;
+  }
+
+  .hero-pullquote {
+    border-left: 3px solid var(--amber);
+    padding-left: 28px;
+    margin-bottom: 40px;
+  }
+
+  .hero-pullquote blockquote {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.4vw, 30px);
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--cream);
+    margin-bottom: 14px;
+  }
+
+  .hero-pullquote cite {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-style: normal;
+  }
+
+  .hero-stats {
+    display: flex; gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex; flex-direction: column;
+    gap: 4px;
+  }
+
+  .stat-num {
+    font-family: var(--cond);
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--paper);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--warm);
+  }
+
+  @media (max-width: 860px) {
+    #hero {
+      grid-template-columns: 1fr;
+      padding: 120px 24px 64px;
+    }
+    #hero::before { display: none; }
+    .hero-right {
+      grid-column: 1; padding-left: 0;
+      margin-top: 48px;
+    }
+    .hero-sub { max-width: 100%; }
+  }
+
+  /* ─── SECTION FRAME ──────────────────────────────────────── */
+  section { position: relative; }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  @media (max-width: 600px) { .section-inner { padding: 0 24px; } }
+
+  /* ─── DIVIDER ─────────────────────────────────────────────── */
+  .divider {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212,134,42,0.3) 30%, rgba(212,134,42,0.3) 70%, transparent);
+    margin: 0;
+  }
+
+  /* ─── PROBLEM SECTION ─────────────────────────────────────── */
+  #problem {
+    padding: 120px 0 100px;
+    background: var(--ink);
+  }
+
+  .section-label {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 60px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    flex: 1;
+    height: 1px;
+    background: rgba(212,134,42,0.25);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .problem-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  .problem-left p {
+    color: var(--warm);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-size: 16.5px;
+  }
+
+  .problem-right {
+    padding-top: 8px;
+  }
+
+  .friction-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .friction-list li {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .friction-list li:last-child { border-bottom: none; }
+
+  .friction-num {
+    font-family: var(--cond);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    padding-top: 3px;
+  }
+
+  .friction-text {
+    font-family: var(--body);
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--cream);
+  }
+
+  .friction-text strong {
+    display: block;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .problem-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ─── INSIGHT BAND ─────────────────────────────────────────── */
+  #insight {
+    background: var(--amber);
+    padding: 80px 40px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #insight::before {
+    content: '"';
+    position: absolute;
+    left: -30px; top: -60px;
+    font-family: var(--serif);
+    font-size: 500px;
+    font-weight: 900;
+    color: rgba(14,13,11,0.08);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .insight-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .insight-quote {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3.5vw, 46px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+
+  .insight-quote em { font-style: italic; }
+
+  .insight-attr {
+    font-family: var(--cond);
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(14,13,11,0.6);
+  }
+
+  @media (max-width: 600px) { #insight { padding: 60px 24px; } }
+
+  /* ─── HOW IT WORKS ─────────────────────────────────────────── */
+  #how {
+    padding: 120px 0 100px;
+  }
+
+  .how-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .how-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .how-header p {
+    color: var(--warm);
+    line-height: 1.75;
+    font-size: 16px;
+    align-self: end;
+    padding-bottom: 6px;
+  }
+
+  @media (max-width: 700px) {
+    .how-header { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pillar {
+    background: rgba(255,255,255,0.028);
+    padding: 44px 36px 40px;
+    position: relative;
+    transition: background 0.25s;
+    overflow: hidden;
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--amber);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar:hover { background: rgba(255,255,255,0.05); }
+
+  .pillar-num {
+    font-family: var(--cond);
+    font-size: 80px;
+    font-weight: 800;
+    color: rgba(212,134,42,0.12);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    transition: color 0.25s;
+  }
+  .pillar:hover .pillar-num { color: rgba(212,134,42,0.25); }
+
+  .pillar-title {
+    font-family: var(--cond);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .pillar p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--warm);
+  }
+
+  @media (max-width: 860px) {
+    .pillars { grid-template-columns: 1fr; gap: 2px; }
+    .pillar { padding: 36px 28px; }
+  }
+
+  /* ─── PRESENCE STRIP ────────────────────────────────────────── */
+  #presence {
+    padding: 100px 0;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .presence-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .presence-left h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 50px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .presence-left p {
+    color: var(--warm);
+    line-height: 1.75;
+    font-size: 16px;
+    margin-bottom: 36px;
+  }
+
+  .presence-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .surface-card {
+    background: rgba(255,255,255,0.035);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .surface-card:hover { background: rgba(255,255,255,0.065); }
+
+  .surface-icon {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .surface-name {
+    font-family: var(--cond);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+  }
+
+  .surface-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--warm);
+  }
+
+  @media (max-width: 860px) {
+    .presence-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 480px) {
+    .presence-right { grid-template-columns: 1fr; }
+  }
+
+  /* ─── TESTIMONIAL / SOCIAL PROOF ─────────────────────────────── */
+  #proof {
+    padding: 120px 0 100px;
+  }
+
+  .proof-masthead {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .proof-masthead h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+
+  .proof-masthead p {
+    color: var(--warm);
+    font-size: 16px;
+  }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+
+  .tcard {
+    background: rgba(255,255,255,0.03);
+    padding: 40px 32px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: background 0.25s;
+  }
+  .tcard:nth-child(2) { background: rgba(212,134,42,0.08); margin-top: -20px; }
+  .tcard:hover { background: rgba(255,255,255,0.06); }
+  .tcard:nth-child(2):hover { background: rgba(212,134,42,0.14); }
+
+  .tcard-quote {
+    font-family: var(--body);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--cream);
+    flex: 1;
+  }
+
+  .tcard-author {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+  }
+
+  .tcard-name {
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+  }
+
+  .tcard-role {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  @media (max-width: 860px) {
+    .testimonials { grid-template-columns: 1fr; }
+    .tcard:nth-child(2) { margin-top: 0; }
+  }
+
+  /* ─── CTA MANIFESTO ──────────────────────────────────────────── */
+  #cta {
+    background: var(--paper);
+    color: var(--ink);
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta::before {
+    content: 'NOW';
+    position: absolute;
+    right: -60px; bottom: -100px;
+    font-family: var(--serif);
+    font-size: 340px;
+    font-weight: 900;
+    color: rgba(14,13,11,0.04);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .cta-inner {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    text-align: left;
+  }
+
+  .cta-eyebrow {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .cta-eyebrow::before {
+    content: '';
+    display: block;
+    width: 36px; height: 1px;
+    background: var(--amber);
+  }
+
+  .cta-headline {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.5vw, 76px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+
+  .cta-headline em { font-style: italic; color: var(--amber); }
+
+  .cta-body {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 48px;
+    max-width: 560px;
+  }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    font-family: var(--cond);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--amber);
+    padding: 16px 36px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-dark::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; right: -5px;
+    width: 100%; height: 100%;
+    border: 1px solid var(--ink);
+    pointer-events: none;
+    transition: transform 0.2s;
+  }
+  .btn-dark:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--muted); }
+  .btn-dark:hover::after { transform: translate(3px, 3px); }
+
+  .cta-note {
+    font-family: var(--cond);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--warm);
+  }
+
+  @media (max-width: 600px) {
+    #cta { padding: 80px 24px; }
+    .cta-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+
+  /* ─── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 48px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-logo {
+    font-family: var(--cond);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .footer-tagline {
+    font-family: var(--body);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--warm);
+  }
+
+  .footer-copy {
+    font-family: var(--cond);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  @media (max-width: 600px) {
+    footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ─── SCROLL ANIMATIONS ──────────────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Hero loads immediately */
+  .hero-left, .hero-right { opacity: 0; animation: heroIn 1s ease forwards; }
+  .hero-left  { animation-delay: 0.2s; }
+  .hero-right { animation-delay: 0.5s; }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">Signal<span></span></div>
+  <a href="#cta" class="nav-cta">Claim Your Seat</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Personal Branding for Leaders</div>
+    <h1 class="hero-headline">
+      Capable is no longer<br>
+      <em>enough.</em>
+    </h1>
+    <p class="hero-sub">
+      The next decade will reward those who are both brilliant <em>and</em> visible. Signal is the system that makes sure your thinking is encountered — consistently, everywhere it matters.
+    </p>
+    <a href="#cta" class="btn-primary">Build Your Signal &rarr;</a>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-pullquote">
+      <blockquote>"People remember patterns, not isolated posts. They remember seeing you again and again."</blockquote>
+      <cite>The Signal Principle</cite>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">More inbound per month</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">9 min</div>
+        <div class="stat-label">Daily time investment</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6 wks</div>
+        <div class="stat-label">To measurable recognition</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ─── PROBLEM ──────────────────────────────────────────────── -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="section-label">The Real Problem</div>
+    <div class="problem-grid">
+      <div class="problem-left reveal">
+        <h2>Your ideas are invisible.<br>That is the only problem.</h2>
+        <p>You're not lacking expertise, perspective, or even content ideas. You're lacking a system that turns your thinking into recurring presence — the kind that builds reputation without demanding your calendar.</p>
+        <p>Sporadic posting doesn't compound. Writing tools don't solve visibility. Ghostwriters can't build your recall. This isn't a content problem. It's a presence problem.</p>
+      </div>
+      <div class="problem-right reveal reveal-delay-2">
+        <ul class="friction-list">
+          <li>
+            <span class="friction-num">01</span>
+            <div class="friction-text">
+              <strong>Ideas with no outlet</strong>
+              You have things to say. The system to say them consistently has never existed — until now.
+            </div>
+          </li>
+          <li>
+            <span class="friction-num">02</span>
+            <div class="friction-text">
+              <strong>Posting into silence</strong>
+              Without strategy and placement, even great content disappears in 48 hours.
+            </div>
+          </li>
+          <li>
+            <span class="friction-num">03</span>
+            <div class="friction-text">
+              <strong>One platform, one audience</strong>
+              Presence on a single surface means you're only ever one algorithm change from irrelevance.
+            </div>
+          </li>
+          <li>
+            <span class="friction-num">04</span>
+            <div class="friction-text">
+              <strong>Capability without recall</strong>
+              When your name doesn't surface in the right conversations, the right rooms stay closed.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INSIGHT BAND ──────────────────────────────────────────── -->
+<section id="insight">
+  <div class="insight-inner">
+    <p class="insight-quote">"AI will flood the world with content. As supply rises, <em>attention becomes selective</em> — and only those already visible will be sought out."</p>
+    <span class="insight-attr">Signal — The Visibility Thesis, 2025</span>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─────────────────────────────────────────── -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-label reveal">How Signal Works</div>
+    <div class="how-header">
+      <h2 class="reveal">A system, not a service.<br>Presence, not content.</h2>
+      <p class="reveal reveal-delay-2">Signal takes responsibility for one outcome: you show up, repeatedly, in the places that matter. You invest minutes. The system builds momentum.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-num">I</div>
+        <div class="pillar-title">Express in Seconds</div>
+        <p>Share a passing thought. React to something you read. That raw signal is enough. Signal shapes it into structured, platform-ready presence in your voice — no blank page, no time lost.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-num">II</div>
+        <div class="pillar-title">Join the Conversation</div>
+        <p>Daily, Signal surfaces high-traction posts inside your domain. For each one, a suggested response in your voice — direct link included. You review, adjust, post. Minutes, not hours.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-num">III</div>
+        <div class="pillar-title">Compound Your Recall</div>
+        <p>Signal expands your presence across platforms and surfaces — not to chase algorithms, but to ensure your thinking is encountered wherever attention already lives. Reputation compounds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PRESENCE STRIP ─────────────────────────────────────────── -->
+<section id="presence">
+  <div class="section-inner">
+    <div class="presence-grid">
+      <div class="presence-left">
+        <div class="section-label reveal">Multi-Surface Presence</div>
+        <h2 class="reveal">You don't live on one platform. Neither should your brand.</h2>
+        <p class="reveal reveal-delay-1">Most leaders build a personal brand on a single surface — and wonder why recognition stays shallow. Signal distributes your thinking across formats and environments, so you exist wherever the right people are looking.</p>
+        <a href="#cta" class="btn-primary reveal reveal-delay-2">Start Building &rarr;</a>
+      </div>
+      <div class="presence-right reveal reveal-delay-2">
+        <div class="surface-card">
+          <div class="surface-icon">↗ Reach</div>
+          <div class="surface-name">LinkedIn</div>
+          <div class="surface-desc">Long-form authority content and strategic engagement inside your professional network.</div>
+        </div>
+        <div class="surface-card">
+          <div class="surface-icon">↗ Pulse</div>
+          <div class="surface-name">X / Twitter</div>
+          <div class="surface-desc">Real-time presence in fast-moving conversations where ideas gain traction quickly.</div>
+        </div>
+        <div class="surface-card">
+          <div class="surface-icon">↗ Depth</div>
+          <div class="surface-name">Newsletter</div>
+          <div class="surface-desc">Owned audience, uninterrupted thinking. Your most engaged readers, on your terms.</div>
+        </div>
+        <div class="surface-card">
+          <div class="surface-icon">↗ Discovery</div>
+          <div class="surface-name">Signal Network</div>
+          <div class="surface-desc">A curated surface for credible leaders — where discovery is built in, not left to chance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROOF ─────────────────────────────────────────────────── -->
+<section id="proof">
+  <div class="section-inner">
+    <div class="proof-masthead reveal">
+      <h2>Leaders who stopped being the best-kept secret</h2>
+      <p>From invisible to referenced — in weeks, not years.</p>
+    </div>
+    <div class="testimonials">
+      <div class="tcard reveal">
+        <p class="tcard-quote">"I'd been meaning to build my presence for three years. Signal made it something I could actually sustain. Six weeks in, two new partnerships reached out because they'd 'kept seeing my name.'"</p>
+        <div class="tcard-author">
+          <span class="tcard-name">Priya Mehta</span>
+          <span class="tcard-role">Chief Strategy Officer, Series B SaaS</span>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-delay-1">
+        <p class="tcard-quote">"I thought I needed to write more. Signal showed me I needed to appear more — in the right places, not just on my own page. That shift was everything."</p>
+        <div class="tcard-author">
+          <span class="tcard-name">Rohan Sinha</span>
+          <span class="tcard-role">VP Engineering, Fintech Scale-up</span>
+        </div>
+      </div>
+      <div class="tcard reveal reveal-delay-2">
+        <p class="tcard-quote">"The system respects that my time is finite. Nine minutes a day. I've had more speaking invitations this quarter than in the previous two years combined."</p>
+        <div class="tcard-author">
+          <span class="tcard-name">Ama Owusu</span>
+          <span class="tcard-role">Founder & CEO, B2B Marketplace</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ───────────────────────────────────────────────────── -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Your window is now</div>
+    <h2 class="cta-headline">
+      Stop being the best leader<br>no one has <em>heard of.</em>
+    </h2>
+    <p class="cta-body">
+      Signal is currently accepting a limited cohort of senior leaders. We work closely with each person to calibrate the system to their voice, domain, and goals — before we scale it.
+    </p>
+    <div class="cta-actions">
+      <a href="#" class="btn-dark">Apply for Early Access &rarr;</a>
+      <span class="cta-note">12 spots remaining — Q2 2025 cohort</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Signal</div>
+  <div class="footer-tagline">Make noise, or send a signal.</div>
+  <div class="footer-copy">© 2025 Signal. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
